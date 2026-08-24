@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>INDEX_01 — Visual Archive</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#111;
+  --paper:#e9e7df;
+  --acid:#d9ff00;
+  --red:#ff3b22;
+  --grey:#777;
+  --rule:#252525;
+  --mono:"IBM Plex Mono",monospace;
+  --sans:"Archivo",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans)}
+body{overflow-x:hidden}
+button,input{font:inherit}
+button{cursor:pointer}
+.page{display:grid;grid-template-columns:74px 1fr;min-height:100vh}
+.rail{
+  position:sticky;top:0;height:100vh;background:var(--ink);color:var(--paper);
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:22px 0;z-index:20
+}
+.rail .mark{font-weight:900;font-size:18px;writing-mode:vertical-rl;letter-spacing:.05em}
+.rail .vert{font:9px var(--mono);writing-mode:vertical-rl;transform:rotate(180deg);color:#aaa}
+.rail .dot{width:14px;height:14px;border:1px solid var(--acid);background:var(--acid)}
+.main{min-width:0}
+.top{
+  display:grid;grid-template-columns:1fr auto;align-items:end;
+  padding:25px 34px 18px;border-bottom:2px solid var(--ink)
+}
+.top-left{display:flex;gap:30px;align-items:baseline}
+.issue{font:11px var(--mono)}
+.title{font-size:15px;font-weight:800;letter-spacing:-.03em}
+.top-right{font:10px var(--mono);text-align:right}
+.hero{
+  padding:58px 34px 42px;border-bottom:1px solid var(--rule);
+  display:grid;grid-template-columns:minmax(0,1fr) 310px;gap:45px
+}
+.hero h1{
+  margin:0;font-size:clamp(72px,12vw,190px);line-height:.78;
+  letter-spacing:-.095em;font-weight:900;text-transform:uppercase
+}
+.hero h1 .stroke{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero-side{align-self:end}
+.hero-side .big-no{font:clamp(58px,7vw,96px) var(--mono);letter-spacing:-.08em}
+.hero-side p{font-size:13px;line-height:1.6;max-width:280px;margin:10px 0 0}
+.hero-side .rule{margin-top:20px;border-top:1px solid var(--ink);padding-top:10px;font:9px var(--mono);display:flex;justify-content:space-between}
+.controls{
+  padding:17px 34px;display:flex;justify-content:space-between;gap:20px;
+  border-bottom:1px solid var(--rule);position:sticky;top:0;background:rgba(233,231,223,.96);
+  backdrop-filter:blur(10px);z-index:10
+}
+.tabs{display:flex;gap:20px;flex-wrap:wrap}
+.tab{
+  background:none;border:0;padding:0;font:10px var(--mono);text-transform:uppercase;
+  color:#777;position:relative
+}
+.tab:after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:2px;background:var(--ink);transition:.2s}
+.tab:hover:after,.tab.active:after{right:0}
+.tab.active{color:var(--ink)}
+.find{display:flex;gap:8px;align-items:center;font:10px var(--mono);min-width:190px}
+.find input{background:none;border:0;border-bottom:1px solid var(--ink);outline:none;width:150px;padding:3px 0;text-transform:uppercase;font-size:10px}
+.index-head{
+  padding:11px 34px;display:grid;grid-template-columns:60px 1fr 120px 120px;
+  font:9px var(--mono);color:#777;border-bottom:1px solid var(--rule)
+}
+.index{display:grid;grid-template-columns:60px 1fr 120px 120px;align-items:stretch;border-bottom:1px solid var(--rule);min-height:150px;cursor:pointer}
+.index:hover{background:var(--ink);color:var(--paper)}
+.index:hover .muted{color:#aaa}
+.num{padding:18px 0 18px 34px;font:11px var(--mono)}
+.visual{position:relative;min-height:150px;overflow:hidden;border-left:1px solid var(--rule);border-right:1px solid var(--rule)}
+.visual img{width:100%;height:100%;min-height:150px;object-fit:cover;display:block;filter:grayscale(100%);mix-blend-mode:multiply;transition:transform .5s,filter .4s}
+.index:hover .visual img{transform:scale(1.04);filter:grayscale(0);mix-blend-mode:normal}
+.info{padding:20px 22px}
+.info h2{margin:0;font-size:clamp(24px,3vw,42px);line-height:.95;letter-spacing:-.06em;font-weight:800;text-transform:uppercase}
+.info p{font:10px var(--mono);color:#777;margin-top:14px;line-height:1.5}
+.meta{padding:20px 14px;font:9px var(--mono);text-transform:uppercase;border-right:1px solid var(--rule)}
+.meta span{display:block;margin-bottom:7px;color:#777}
+.meta strong{font-weight:500}
+.open{padding:20px 14px;font:9px var(--mono);text-transform:uppercase}
+.open a{text-decoration:none}
+.open a:hover{text-decoration:underline}
+.open .arrow{font-size:18px;display:block;margin-top:12px}
+.marquee{
+  overflow:hidden;background:var(--acid);color:var(--ink);border-bottom:2px solid var(--ink);
+  white-space:nowrap
+}
+.marquee div{display:inline-block;padding:10px 0;font:11px var(--mono);animation:run 22s linear infinite}
+@keyframes run{to{transform:translateX(-50%)}}
+.bottom{
+  padding:42px 34px;display:grid;grid-template-columns:1fr 1fr;gap:40px
+}
+.bottom h3{font-size:48px;line-height:.9;letter-spacing:-.06em;margin:0;text-transform:uppercase}
+.bottom p{font-size:12px;line-height:1.7;max-width:420px}
+.source-note{font:9px var(--mono);color:#666;margin-top:20px}
+.empty{display:none;padding:80px 34px;font:11px var(--mono)}
+.lightbox{
+  position:fixed;inset:0;background:var(--ink);color:var(--paper);z-index:50;
+  display:none;grid-template-columns:70px minmax(0,1fr) 300px
+}
+.lightbox.open{display:grid}
+.lb-rail{border-right:1px solid #333;display:flex;align-items:center;justify-content:center;font:9px var(--mono);writing-mode:vertical-rl}
+.lb-image{display:flex;align-items:center;justify-content:center;padding:28px}
+.lb-image img{max-width:100%;max-height:88vh;object-fit:contain}
+.lb-info{border-left:1px solid #333;padding:28px;display:flex;flex-direction:column;justify-content:space-between}
+.lb-info .counter{font:10px var(--mono);color:#999}
+.lb-info h2{font-size:54px;line-height:.86;letter-spacing:-.07em;text-transform:uppercase;margin:20px 0}
+.lb-info p{font-size:12px;color:#aaa;line-height:1.6}
+.lb-info a{color:var(--acid);font:10px var(--mono);text-decoration:none;text-transform:uppercase}
+.lb-close,.lb-prev,.lb-next{
+  position:fixed;background:none;color:var(--paper);border:0;font:26px var(--mono);z-index:60
+}
+.lb-close{right:25px;top:18px}.lb-prev{left:92px;bottom:24px}.lb-next{left:135px;bottom:24px}
+@media(max-width:800px){
+  .page{grid-template-columns:0 1fr}.rail{display:none}
+  .top,.hero,.controls,.index-head,.bottom{padding-left:18px;padding-right:18px}
+  .hero{grid-template-columns:1fr;gap:30px}.hero h1{font-size:70px}
+  .index-head{display:none}
+  .index{grid-template-columns:45px 1fr 75px;min-height:120px}
+  .num{padding-left:18px}.visual{grid-column:2;grid-row:1;min-height:120px}
+  .info{grid-column:2;grid-row:2;padding:13px 12px 18px;border-left:1px solid var(--rule)}
+  .meta{grid-column:3;grid-row:1/3;padding:14px 8px;border-right:0}
+  .open{display:none}
+  .info h2{font-size:26px}.info p{display:none}
+  .lightbox{grid-template-columns:1fr}
+  .lb-rail{display:none}.lb-info{border-left:0;border-top:1px solid #333;padding:18px}
+  .lb-info h2{font-size:34px;margin:8px 0}.lb-image{padding:50px 12px 10px}
+  .lb-image img{max-height:58vh}.lb-prev{left:20px}.lb-next{left:62px}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <aside class="rail">
+    <div class="mark">INDEX_01</div>
+    <div class="dot"></div>
+    <div class="vert">VISUAL ARCHIVE / 2026</div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-left"><span class="issue">VOL. 01 / 12 FRAMES</span><span class="title">UNCONTROLLED VISUALS</span></div>
+      <div class="top-right">SCREEN / DIGITAL<br>STATUS: OPEN</div>
+    </header>
+
+    <section class="hero">
+      <h1>Look<br><span class="stroke">Again.</span></h1>
+      <div class="hero-side">
+        <div class="big-no">01—12</div>
+        <p>Not a gallery. An index of images selected for contrast, scale, texture and the spaces between them.</p>
+        <div class="rule"><span>CURATED</span><span>24.08.26</span></div>
+      </div>
+    </section>
+
+    <div class="marquee"><div>ARCHIVE / IMAGE / STREET / FORM / LIGHT / CONCRETE / DISTANCE / HUMAN SCALE / ARCHIVE / IMAGE / STREET / FORM / LIGHT / CONCRETE / DISTANCE / HUMAN SCALE / </div></div>
+
+    <section class="controls">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-filter="all">All</button>
+        <button class="tab" data-filter="street">Street</button>
+        <button class="tab" data-filter="architecture">Architecture</button>
+        <button class="tab" data-filter="nature">Nature</button>
+        <button class="tab" data-filter="abstract">Abstract</button>
+      </div>
+      <label class="find">FIND / <input id="find" placeholder="type to filter"></label>
+    </section>
+
+    <div class="index-head"><span>NO.</span><span>IMAGE / TITLE</span><span>TYPE</span><span>SOURCE</span></div>
+    <section id="list"></section>
+    <div class="empty" id="empty">NOTHING FOUND. CHANGE THE SEARCH.</div>
+
+    <footer class="bottom">
+      <div><h3>Good design<br>leaves a trace.</h3></div>
+      <div>
+        <p>This version intentionally avoids the usual rounded cards, giant gradients, pill buttons and dashboard-like layout. The interface behaves like a printed index that happens to be interactive.</p>
+        <div class="source-note">IMAGE SOURCES: UNSPLASH / INDIVIDUAL SOURCE LINKS ARE ATTACHED TO EACH FRAME.</div>
+      </div>
+    </footer>
+  </main>
+</div>
+
+<div class="lightbox" id="lightbox">
+  <div class="lb-rail">IMAGE VIEW / SOURCE INDEX</div>
+  <div class="lb-image"><img id="lbImg" src="" alt=""></div>
+  <aside class="lb-info">
+    <div>
+      <div class="counter" id="lbCounter"></div>
+      <h2 id="lbTitle"></h2>
+      <p id="lbDesc"></p>
+    </div>
+    <a id="lbSource" href="#" target="_blank" rel="noopener">Open original source ↗</a>
+  </aside>
+  <button class="lb-close" id="close">ESC / ×</button>
+  <button class="lb-prev" id="prev">←</button>
+  <button class="lb-next" id="next">→</button>
+</div>
+
+<script>
+const data=[
+{src:"https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1600&q=88",title:"Urban density",type:"street",desc:"A city read as pattern, movement and scale.",source:"https://unsplash.com/s/photos/city-aerial"},
+{src:"https://images.unsplash.com/photo-1511818966892-d7d671e672a2?auto=format&fit=crop&w=1600&q=88",title:"Hard / soft",type:"architecture",desc:"Concrete, shadow and a narrow slice of daylight.",source:"https://unsplash.com/t/architecture-interior"},
+{src:"https://images.unsplash.com/photo-1493246507139-91e8fad9978e?auto=format&fit=crop&w=1600&q=88",title:"Into the green",type:"nature",desc:"A path becomes the only line the eye needs.",source:"https://unsplash.com/s/photos/forest-path"},
+{src:"https://images.unsplash.com/photo-1521292270410-a8c4d716d518?auto=format&fit=crop&w=1600&q=88",title:"After hours",type:"street",desc:"Urban space after the crowd has moved on.",source:"https://unsplash.com/s/photos/city-night"},
+{src:"https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1600&q=88",title:"Weather study",type:"nature",desc:"Landscape suspended between two kinds of weather.",source:"https://unsplash.com/s/photos/nature-landscape"},
+{src:"https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1600&q=88",title:"Long distance",type:"nature",desc:"Scale changes when the horizon becomes the subject.",source:"https://unsplash.com/s/photos/mountain-landscape"},
+{src:"https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?auto=format&fit=crop&w=1600&q=88",title:"Old geometry",type:"architecture",desc:"History expressed through proportion and repetition.",source:"https://unsplash.com/s/photos/kyoto-architecture"},
+{src:"https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=1600&q=88",title:"Detour",type:"street",desc:"The route matters less than the decision to take it.",source:"https://unsplash.com/s/photos/travel-adventure"},
+{src:"https://images.unsplash.com/photo-1523712999610-f77fbcfc3843?auto=format&fit=crop&w=1600&q=88",title:"Raw surface",type:"abstract",desc:"Texture before subject. Form before explanation.",source:"https://unsplash.com/s/photos/abstract-texture"},
+{src:"https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=88",title:"Passing through",type:"street",desc:"A frame about movement rather than destination.",source:"https://unsplash.com/s/photos/city-travel"},
+{src:"https://images.unsplash.com/photo-1469474968028-56623f02e42e?auto=format&fit=crop&w=1600&q=88",title:"No signal",type:"nature",desc:"The image gets quieter the longer you look at it.",source:"https://unsplash.com/s/photos/wilderness"},
+{src:"https://images.unsplash.com/photo-1500534314209-a25ddb2bd429?auto=format&fit=crop&w=1600&q=88",title:"Last light",type:"abstract",desc:"Warm light turning an ordinary horizon into a graphic.",source:"https://unsplash.com/s/photos/sunset-landscape"}
+];
+
+const list=document.getElementById("list"),empty=document.getElementById("empty"),find=document.getElementById("find");
+let filter="all",current=0;
+
+function render(){
+  list.innerHTML="";
+  const q=find.value.trim().toLowerCase();
+  const rows=data.map((x,i)=>({...x,i})).filter(x=>
+    (filter==="all"||x.type===filter) &&
+    (x.title+" "+x.type+" "+x.desc).toLowerCase().includes(q)
+  );
+  empty.style.display=rows.length?"none":"block";
+  rows.forEach(x=>{
+    const el=document.createElement("article");
+    el.className="index";el.tabIndex=0;el.dataset.i=x.i;
+    el.innerHTML=`
+      <div class="num">${String(x.i+1).padStart(2,"0")}</div>
+      <div class="visual"><img loading="lazy" src="${x.src}" alt="${x.title}"></div>
+      <div class="info"><h2>${x.title}</h2><p>${x.desc}</p></div>
+      <div class="meta"><span>TYPE</span><strong>${x.type}</strong><br><span>FORMAT</span><strong>IMAGE</strong></div>
+      <div class="open"><a href="${x.source}" target="_blank" rel="noopener">SOURCE</a><span class="arrow">↗</span></div>`;
+    list.appendChild(el);
+  });
+}
+function open(i){
+  current=i;const x=data[i];
+  document.getElementById("lbImg").src=x.src;
+  document.getElementById("lbImg").alt=x.title;
+  document.getElementById("lbTitle").textContent=x.title;
+  document.getElementById("lbDesc").textContent=x.desc;
+  document.getElementById("lbCounter").textContent=`FRAME ${String(i+1).padStart(2,"0")} / 12 · ${x.type.toUpperCase()}`;
+  document.getElementById("lbSource").href=x.source;
+  document.getElementById("lightbox").classList.add("open");
+  document.body.style.overflow="hidden";
+}
+function close(){
+  document.getElementById("lightbox").classList.remove("open");
+  document.body.style.overflow="";
+}
+list.addEventListener("click",e=>{
+  if(e.target.closest("a"))return;
+  const row=e.target.closest(".index");if(row)open(+row.dataset.i);
+});
+list.addEventListener("keydown",e=>{
+  if((e.key==="Enter"||e.key===" ")&&e.target.classList.contains("index")){e.preventDefault();open(+e.target.dataset.i)}
+});
+document.querySelectorAll(".tab").forEach(btn=>btn.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");filter=btn.dataset.filter;render();
+});
+find.oninput=render;
+document.getElementById("close").onclick=close;
+document.getElementById("prev").onclick=()=>open((current-1+data.length)%data.length);
+document.getElementById("next").onclick=()=>open((current+1)%data.length);
+document.addEventListener("keydown",e=>{
+  if(!document.getElementById("lightbox").classList.contains("open"))return;
+  if(e.key==="Escape")close();
+  if(e.key==="ArrowLeft")open((current-1+data.length)%data.length);
+  if(e.key==="ArrowRight")open((current+1)%data.length);
+});
+render();
+</script>
+</body>
+</html>
